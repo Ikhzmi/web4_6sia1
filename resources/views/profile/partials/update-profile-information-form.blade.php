@@ -38,7 +38,7 @@
         <div>
            <x-input-label for="gender" :value="__('Gender')" />
            <div class="block w-full mt-1">
-                <input {{ $user->gender ? 'checked' : '' }} type="radio" name="gender" id="pria" value="1">
+                <input {{ $user->gender ? 'checked' : ''}} type="radio" name="gender" id="pria" value="1">
                 <label for="pria" class="text-gray-700 dark:text-gray-300">Laki-laki</label>
                 <input {{ !$user->gender ? 'checked' : '' }} type="radio" name="gender" id="wanita" value="0">
                 <label for="wanita" class="text-gray-700 dark:text-gray-300">Perempuan</label>
@@ -78,6 +78,10 @@
         </div>
 
         <div class="flex items-center gap-4">
+
+            {{-- link download id card --}}
+            <a class="text-white" href="{{ route('profile.id.card') }}" target="_blank">Unduh ID Card</a>
+
             <x-primary-button>{{ __('Save') }}</x-primary-button>
 
             @if (session('status') === 'profile-updated')
